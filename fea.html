@@ -35,11 +35,11 @@
         <p class="links"><a href="https://plane-stress-fea.vercel.app" target="_blank" rel="noopener">Live site</a><a href="https://github.com/kaiwicke07/plane-stress-fea" target="_blank" rel="noopener">Code</a></p>
       </section>
 
-      <figure class="pj-figure "><img src="/assets/fea-solver.jpg" alt="An L-bracket bolted through two holes with a load on its arm: von Mises stress on the deformed shape, highest at the inside corner" width="1920" height="1200" loading="lazy" /><figcaption>An L-bracket bolted at two holes. The stress peaks at the inside corner, and the factor of safety is 1.31.</figcaption></figure>
+      <figure class="pj-figure "><img src="/assets/fea-solver.jpg" alt="An L-bracket bolted through two holes with a load on its arm: von Mises stress on the deformed shape, highest at the inside corner" width="1920" height="1200" loading="lazy" /><figcaption>An L-bracket bolted at two holes, with 300 N down on the tip of the arm. The stress is highest at the sharp inside corner.</figcaption></figure>
 
       <section class="pj-section">
         <h2>What it does</h2>
-        <dl class="pj-facts"><div><dt>Parts</dt><dd>A cantilever, a tension strip, a plate with a hole, or a part you draw yourself with holes, snapping and undo.</dd></div><div><dt>Supports and loads</dt><dd>Fixed supports or rollers, and forces, pressures or tractions, on any edge, hole edges included.</dd></div><div><dt>Elements</dt><dd>3-node constant strain triangles and 6-node triangles with curved edges.</dd></div><div><dt>Meshing</dt><dd>Structured meshes for the presets, and my own Delaunay mesher for drawn parts, finer near holes.</dd></div><div><dt>Results</dt><dd>Von Mises and other stresses, the deformed shape, a factor of safety and an equilibrium check on every solve.</dd></div><div><dt>Speed</dt><dd>The solver runs in a background thread, so the page stays responsive while it works.</dd></div></dl>
+        <dl class="pj-facts"><div><dt>Elements</dt><dd>3-node constant strain triangles and 6-node triangles with curved edges.</dd></div><div><dt>Meshing</dt><dd>Structured meshes for the presets, and my own Delaunay mesher for drawn parts, finer near holes.</dd></div><div><dt>Solver</dt><dd>Sparse assembly and a preconditioned conjugate gradient solver. It runs in a background thread, so the page stays responsive.</dd></div><div><dt>Results</dt><dd>Von Mises and other stresses (per element, nodal averages or patch recovery), the deformed shape, a factor of safety and an equilibrium check on every solve.</dd></div><div><dt>Supports and loads</dt><dd>Fixed supports or rollers, and forces, pressures or tractions, on any edge, hole edges included.</dd></div><div><dt>Parts</dt><dd>A cantilever, a tension strip, a plate with a hole, or a part you draw yourself with holes, snapping and undo.</dd></div></dl>
       </section>
 
       <section class="pj-section">
@@ -58,13 +58,61 @@
       </section>
 
       <section class="pj-section">
-        <h2>Plate with a hole</h2>
-        <figure class="pj-figure "><img src="/assets/fea-plate.jpg" alt="A quarter model of a plate with a hole under tension, with symmetry rollers; the stress is highest at the edge of the hole" width="1920" height="1200" loading="lazy" /><figcaption>A quarter model using symmetry. The stress at the edge of the hole is about three times the applied stress, as Kirsch predicts.</figcaption></figure>
+        <h2>Plate with a hole, by hand</h2>
+        <p class="pj-text">A steel plate 200&nbsp;mm long and 100&nbsp;mm wide, with a 20&nbsp;mm hole in the middle, pulled at 100&nbsp;MPa. At the edge of the hole the only stress is the hoop stress, so the von Mises stress there equals it.</p>
+        <div class="pj-table-wrap"><table class="pj-table">
+          <thead><tr><th>Method</th><th>Working</th><th>Peak stress</th></tr></thead>
+          <tbody>
+            <tr><td>Kirsch, infinite plate</td><td><span class="pj-eq"><i>&sigma;</i><sub>max</sub> = 3<i>&sigma;</i></span> <span class="pj-eq">= 3 &times; 100</span></td><td>300&nbsp;MPa</td></tr>
+            <tr><td>Heywood, 100&nbsp;mm wide plate</td><td><span class="pj-eq"><i>&sigma;</i><sub>net</sub> = <i>&sigma;W</i> / (<i>W</i> &minus; <i>d</i>)</span> <span class="pj-eq">= 125&nbsp;MPa</span><br /><span class="pj-eq"><i>K</i><sub>t</sub> = 2 + (1 &minus; <i>d</i>/<i>W</i>)<sup>3</sup></span> <span class="pj-eq">= 2.512</span></td><td>314&nbsp;MPa</td></tr>
+            <tr><td>My solver, default mesh</td><td>6-node elements, 814 unknowns</td><td>313.5&nbsp;MPa (&minus;0.2%)</td></tr>
+            <tr><td>My solver, finer mesh</td><td>6-node elements, 3,258 unknowns</td><td>314.8&nbsp;MPa (+0.3%)</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="pj-figure "><img src="/assets/fea-plate.jpg" alt="A quarter model of a plate with a hole under tension, with symmetry rollers; the stress is highest at the edge of the hole" width="1920" height="1200" loading="lazy" /><figcaption>The solver&rsquo;s quarter model, using symmetry. The plate is only five holes wide, so the peak is 5% above Kirsch&rsquo;s infinite plate. Heywood&rsquo;s formula allows for the width.</figcaption></figure>
+      </section>
+
+      <section class="pj-section">
+        <h2>Bracket arm, by hand</h2>
+        <p class="pj-text">Halfway along the bracket&rsquo;s arm, 50&nbsp;mm from the load, the arm is a plain cantilever: 20&nbsp;mm deep and 5&nbsp;mm thick, so beam theory applies.</p>
+        <div class="pj-table-wrap"><table class="pj-table">
+          <thead><tr><th>Method</th><th>Working</th><th>Bending stress</th></tr></thead>
+          <tbody>
+            <tr><td>Beam theory</td><td><span class="pj-eq"><i>M</i> = 300 N &times; 50 mm</span> <span class="pj-eq">= 15,000 N&middot;mm</span><br /><span class="pj-eq"><i>&sigma;</i> = 6<i>M</i> / (<i>t h</i><sup>2</sup>)</span> <span class="pj-eq">= 6 &times; 15,000 / (5 &times; 20<sup>2</sup>)</span></td><td>45.0&nbsp;MPa</td></tr>
+            <tr><td>My solver</td><td>Top and bottom edge, 6-node elements, 22,204 unknowns</td><td>+45.0 and &minus;45.0&nbsp;MPa</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="pj-section">
+        <h2>The sharp corner</h2>
+        <p class="pj-text">The peak at the bracket&rsquo;s sharp inside corner can&rsquo;t be trusted. In linear elasticity the stress at a sharp inside corner is infinite, so every finer mesh finds a higher peak. On the default mesh the factor of safety comes out at 1.31; on the finest it&rsquo;s 0.74. With a 5&nbsp;mm fillet the peak settles at 175&nbsp;MPa, a factor of safety of about 1.4 for A36 steel. Away from the corner, the stress halfway along the arm and the tip deflection barely change from mesh to mesh.</p>
+        <div class="pj-table-wrap pj-table-narrow"><table class="pj-table">
+          <thead><tr><th>Unknowns (about)</th><th>Sharp corner</th><th>5&nbsp;mm fillet</th></tr></thead>
+          <tbody>
+            <tr><td>1,850</td><td>126&nbsp;MPa</td><td>157&nbsp;MPa</td></tr>
+            <tr><td>5,500</td><td>160&nbsp;MPa</td><td>168&nbsp;MPa</td></tr>
+            <tr><td>22,000</td><td>206&nbsp;MPa</td><td>175&nbsp;MPa</td></tr>
+            <tr><td>56,000</td><td>256&nbsp;MPa</td><td>175&nbsp;MPa</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="pj-section">
+        <h2>Limits</h2>
+        <ul class="pj-list">
+          <li>2D plane stress only: flat parts of even thickness, loaded in their own plane.</li>
+          <li>Linear elastic: no yielding, no contact and small deflections. A stress above the yield strength is a warning, not a prediction.</li>
+          <li>Materials that behave the same in every direction: steel, aluminum and titanium. A 3D-printed part, whose strength depends on the print direction, is out.</li>
+          <li>Static loads only: no fatigue, buckling or vibration.</li>
+          <li>Ideal supports: a fixed hole edge is stiffer than a real bolt, and there&rsquo;s no bolt preload.</li>
+          <li>Sharp inside corners and the ends of supports give peaks that grow with the mesh, as above.</li>
+        </ul>
       </section>
 
       <section class="pj-section pj-stack">
         <h2>Built with</h2>
-        <p>TypeScript, React, WebGL, Web Workers, Vitest. Every part of the maths has a written derivation in the repository.</p>
+        <p>TypeScript, React, WebGL, Web Workers, Vitest. Every part of the math has a written derivation in the repository.</p>
       </section>
 
       <a class="pj-next" href="/focusfinder"><span>Next project</span>FocusFinder &rarr;</a>

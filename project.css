@@ -63,6 +63,8 @@
 .pj-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .pj-table th, .pj-table td { padding: 12px 16px 12px 0; border-bottom: 1px solid #3a3a38; text-align: left; vertical-align: top; }
 .pj-table th { color: var(--muted); font-weight: 500; }
+.pj-table-narrow { max-width: 640px; }
+.pj-eq { white-space: nowrap; }
 
 .pj-stack p { max-width: 62ch; }
 
@@ -178,7 +180,9 @@
   .pj-steps { gap: 6pt; }
   .pj-list { gap: 5pt; break-inside: avoid; }
 
-  .pj-table-wrap { overflow: visible; }
+  .pj-table-wrap { overflow: visible; break-inside: avoid; }
+  /* A short section with a table and no picture stays on one page */
+  .pj-section:has(> .pj-table-wrap):not(:has(.pj-figure)) { break-inside: avoid; }
   .pj-table { font-size: 9.5pt; }
   .pj-table th, .pj-table td { padding: 6pt 12pt 6pt 0; border-bottom-color: var(--line); }
 
