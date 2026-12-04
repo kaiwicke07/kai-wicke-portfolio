@@ -70,7 +70,7 @@ main {
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
-.intro .intro-note { margin-top: 16px; font-size: inherit; color: var(--muted); letter-spacing: 0; }
+.intro .intro-note { max-width: 46ch; margin-top: 16px; font-size: inherit; color: var(--muted); letter-spacing: 0; }
 
 /* Work: a grid of project cards, each linking to its own page */
 .work { padding-bottom: clamp(80px, 10vw, 140px); }
@@ -111,6 +111,34 @@ main {
 .card-text { font-size: 1rem; line-height: 1.45; }
 .card-stack { margin-top: auto; padding-top: 8px; color: var(--muted); font-size: 0.875rem; }
 .earlier { max-width: 62ch; margin-top: 32px; color: var(--muted); }
+
+/* Software and AI: a smaller row under the engineering work */
+.more { padding-bottom: clamp(80px, 10vw, 140px); }
+.more-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.more-list li { display: flex; }
+.more-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.more-item:hover, .more-item:focus-visible { background: #2b2b2a; }
+.more-item img { flex: none; width: 96px; aspect-ratio: 4 / 3; object-fit: cover; background: #2f2f2d; }
+.more-item > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.more-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+.more-title span { margin-left: 6px; color: var(--muted); font-size: 0.8em; font-weight: 400; }
+.more-text { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .links a {
   font-weight: 500;
@@ -170,15 +198,13 @@ main {
 .footer-small { margin-top: 56px; color: var(--muted); font-size: 0.875rem; }
 
 @media (max-width: 960px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .bar-links a[href^="mailto"], .bar-links a[href="#about"], .bar-links a[href="#work"] { display: none; }
   .bar-links { gap: 16px; }
   .bar-name, .bar-links a { white-space: nowrap; }
   .about { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
   .cards { grid-template-columns: 1fr; }
 }
 
