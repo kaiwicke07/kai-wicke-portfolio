@@ -116,7 +116,7 @@ main {
 .more { padding-bottom: clamp(80px, 10vw, 140px); }
 .more-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 40rem);
   gap: clamp(12px, 2vw, 20px);
   margin: 0;
   padding: 0;
@@ -266,7 +266,7 @@ main {
   .cad-grid img { background: none; border: 1px solid var(--line); }
   .cad-grid figcaption { margin-top: 5pt; font-size: 8.5pt; }
 
-  .more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt; }
+  .more-list { grid-template-columns: minmax(0, 60%); gap: 10pt; }
   .more-item { gap: 8pt; padding: 7pt; border: 1px solid var(--line); }
   .more-item:hover, .more-item:focus-visible { background: none; }
   .more-item img { width: 56pt; background: none; }

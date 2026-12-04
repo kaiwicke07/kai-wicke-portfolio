@@ -73,4 +73,11 @@
   .lo-brief, .lo-problems > * { break-inside: avoid; }
   .lo-facts div { border-top-color: var(--line); }
   .lo-node-quiet { border-color: var(--line); }
+  /* A tighter briefing fits under its heading instead of leaving half a page empty */
+  .lo-brief { padding: 12pt 16pt; }
+  .lo-transcript { max-width: none; font-size: 10pt; line-height: 1.4; }
+  .lo-transcript p + p { margin-top: 5pt; }
+  /* The two rows of the flow stay on one page */
+  .lo-flow { break-inside: avoid; }
+  .lo-flow:has(+ .lo-flow-2) { break-after: avoid; }
 }
