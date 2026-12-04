@@ -31,7 +31,7 @@
 .pj-figure { margin: 0; }
 .pj-figure img, .pj-figure video { width: 100%; height: auto; background: var(--surface); }
 .pj-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9375rem; }
-.pj-figure + .pj-figure, .pj-steps + .pj-figure, .pj-facts + .pj-figure, .pj-table-wrap + .pj-figure { margin-top: 32px; }
+.pj-figure + .pj-figure, .pj-steps + .pj-figure, .pj-facts + .pj-figure, .pj-table-wrap + .pj-figure, .pj-table-wrap + .pj-text { margin-top: 32px; }
 .pj-pair .pj-figure { margin-top: 0; }
 
 /* Portrait photos and phone videos sit side by side at the same height */
@@ -165,7 +165,7 @@
   :not(.pj-pair, .pj-trio) > .pj-figure:not(.pj-diagram, .pj-code) > img { width: auto; max-height: 4in; }
   .pj-figure figcaption { margin-top: 5pt; font-size: 9pt; }
   .pj-figure + .pj-figure, .pj-steps + .pj-figure, .pj-facts + .pj-figure, .pj-table-wrap + .pj-figure,
-  .pj-facts + .pj-pair, .pj-figure + .pj-trio, .pj-figure + .pj-pair { margin-top: 14pt; }
+  .pj-facts + .pj-pair, .pj-figure + .pj-trio, .pj-figure + .pj-pair, .pj-table-wrap + .pj-text { margin-top: 14pt; }
   .pj-pair { grid-template-columns: 1fr 1fr; gap: 10pt; max-width: 4.6in; }
   .pj-pair-wide { max-width: 5.6in; }
   .pj-cad { max-width: 6in; }

@@ -38,6 +38,11 @@
       <figure class="pj-figure "><img src="/assets/fea-solver.jpg" alt="An L-bracket bolted through two holes with a load on its arm: von Mises stress on the deformed shape, highest at the inside corner" width="1920" height="1200" loading="lazy" /><figcaption>An L-bracket bolted at two holes, with 300 N down on the tip of the arm. The stress is highest at the sharp inside corner.</figcaption></figure>
 
       <section class="pj-section">
+        <h2>Why I built it</h2>
+        <p class="pj-text">I got interested in how parts carry load while I was taking statics. Finite element analysis connects straight to my major: it&rsquo;s how mechanical engineers check whether a part will hold. So I wrote a solver from scratch to see how it works.</p>
+      </section>
+
+      <section class="pj-section">
         <h2>What it does</h2>
         <dl class="pj-facts"><div><dt>Elements</dt><dd>3-node constant strain triangles and 6-node triangles with curved edges.</dd></div><div><dt>Meshing</dt><dd>Structured meshes for the presets, and my own Delaunay mesher for drawn parts, finer near holes.</dd></div><div><dt>Solver</dt><dd>Sparse assembly and a preconditioned conjugate gradient solver. It runs in a background thread, so the page stays responsive.</dd></div><div><dt>Results</dt><dd>Von Mises and other stresses (per element, nodal averages or patch recovery), the deformed shape, a factor of safety and an equilibrium check on every solve.</dd></div><div><dt>Supports and loads</dt><dd>Fixed supports or rollers, and forces, pressures or tractions, on any edge, hole edges included.</dd></div><div><dt>Parts</dt><dd>A cantilever, a tension strip, a plate with a hole, or a part you draw yourself with holes, snapping and undo.</dd></div></dl>
       </section>
@@ -59,7 +64,7 @@
 
       <section class="pj-section">
         <h2>Plate with a hole, by hand</h2>
-        <p class="pj-text">A steel plate 200&nbsp;mm long and 100&nbsp;mm wide, with a 20&nbsp;mm hole in the middle, pulled at 100&nbsp;MPa. At the edge of the hole the only stress is the hoop stress, so the von Mises stress there equals it.</p>
+        <p class="pj-text">A steel plate 200&nbsp;mm long and 100&nbsp;mm wide, with a 20&nbsp;mm hole in the middle, pulled at 100&nbsp;MPa. At the edge of the hole the only stress is the hoop stress, so the von Mises stress there equals it. I also built the plate in SolidWorks Simulation as a 3D solid 5&nbsp;mm thick. Its peak sits in the middle of the thickness, a little above the 2D answer.</p>
         <div class="pj-table-wrap"><table class="pj-table">
           <thead><tr><th>Method</th><th>Working</th><th>Peak stress</th></tr></thead>
           <tbody>
@@ -67,6 +72,7 @@
             <tr><td>Heywood, 100&nbsp;mm wide plate</td><td><span class="pj-eq"><i>&sigma;</i><sub>net</sub> = <i>&sigma;W</i> / (<i>W</i> &minus; <i>d</i>)</span> <span class="pj-eq">= 125&nbsp;MPa</span><br /><span class="pj-eq"><i>K</i><sub>t</sub> = 2 + (1 &minus; <i>d</i>/<i>W</i>)<sup>3</sup></span> <span class="pj-eq">= 2.512</span></td><td>314&nbsp;MPa</td></tr>
             <tr><td>My solver, default mesh</td><td>6-node elements, 814 unknowns</td><td>313.5&nbsp;MPa (&minus;0.2%)</td></tr>
             <tr><td>My solver, finer mesh</td><td>6-node elements, 3,258 unknowns</td><td>314.8&nbsp;MPa (+0.3%)</td></tr>
+            <tr><td>SolidWorks Simulation</td><td>3D solid, 10-node elements, 0.25&nbsp;mm at the hole</td><td>316.6&nbsp;MPa (+0.8%)</td></tr>
           </tbody>
         </table></div>
         <figure class="pj-figure "><img src="/assets/fea-plate.jpg" alt="A quarter model of a plate with a hole under tension, with symmetry rollers; the stress is highest at the edge of the hole" width="1920" height="1200" loading="lazy" /><figcaption>The solver&rsquo;s quarter model, using symmetry. The plate is only five holes wide, so the peak is 5% above Kirsch&rsquo;s infinite plate. Heywood&rsquo;s formula allows for the width.</figcaption></figure>
@@ -80,6 +86,7 @@
           <tbody>
             <tr><td>Beam theory</td><td><span class="pj-eq"><i>M</i> = 300 N &times; 50 mm</span> <span class="pj-eq">= 15,000 N&middot;mm</span><br /><span class="pj-eq"><i>&sigma;</i> = 6<i>M</i> / (<i>t h</i><sup>2</sup>)</span> <span class="pj-eq">= 6 &times; 15,000 / (5 &times; 20<sup>2</sup>)</span></td><td>45.0&nbsp;MPa</td></tr>
             <tr><td>My solver</td><td>Top and bottom edge, 6-node elements, 22,204 unknowns</td><td>+45.0 and &minus;45.0&nbsp;MPa</td></tr>
+            <tr><td>SolidWorks Simulation</td><td>3D solid, top and bottom edge</td><td>+45.0 and &minus;45.0&nbsp;MPa</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -94,6 +101,16 @@
             <tr><td>5,500</td><td>160&nbsp;MPa</td><td>168&nbsp;MPa</td></tr>
             <tr><td>22,000</td><td>206&nbsp;MPa</td><td>175&nbsp;MPa</td></tr>
             <tr><td>56,000</td><td>256&nbsp;MPa</td><td>175&nbsp;MPa</td></tr>
+          </tbody>
+        </table></div>
+        <p class="pj-text">SolidWorks Simulation gives the same result in 3D. Each time I halved the elements at the sharp corner, the peak went up. With the fillet it settled at 176&nbsp;MPa, and the tip deflection matched mine: 0.361&nbsp;mm.</p>
+        <div class="pj-table-wrap pj-table-narrow"><table class="pj-table">
+          <thead><tr><th>Element size at the corner</th><th>Sharp corner</th><th>5&nbsp;mm fillet</th></tr></thead>
+          <tbody>
+            <tr><td>1&nbsp;mm</td><td>267&nbsp;MPa</td><td>174&nbsp;MPa</td></tr>
+            <tr><td>0.5&nbsp;mm</td><td>381&nbsp;MPa</td><td>176&nbsp;MPa</td></tr>
+            <tr><td>0.25&nbsp;mm</td><td>501&nbsp;MPa</td><td>176&nbsp;MPa</td></tr>
+            <tr><td>0.125&nbsp;mm</td><td>679&nbsp;MPa</td><td>176&nbsp;MPa</td></tr>
           </tbody>
         </table></div>
       </section>
