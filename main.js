@@ -30,3 +30,12 @@ if (!reduceMotion) {
   }, { threshold: 0.5 })
   document.querySelectorAll("video").forEach((v) => io.observe(v))
 }
+
+// Before printing, load every lazy picture (the ones further down can print blank)
+// and hide the video controls, so a video prints as its poster frame
+const controlled = document.querySelectorAll("video[controls]")
+addEventListener("beforeprint", () => {
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = "eager" })
+  controlled.forEach((v) => { v.controls = false })
+})
+addEventListener("afterprint", () => controlled.forEach((v) => { v.controls = true }))

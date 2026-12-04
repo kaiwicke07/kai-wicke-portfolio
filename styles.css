@@ -213,3 +213,85 @@ main {
   .card { transition: background-color 0.2s; }
   .card:hover, .card:focus-visible { transform: none; }
 }
+
+/* Print: white paper and dark ink instead of the dark screen look, no nav,
+   nothing split across pages, and the external links written out. */
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --ink: #161616;
+    --muted: #55564f;
+    --accent: #4f6b4e;
+    --line: #d2d2cc;
+  }
+  @page {
+    margin: 0.55in 0.6in 0.7in;
+    @bottom-left { content: "Kai Wicke \00b7  Kaiwicke07@gmail.com \00b7  kai-wicke-portfolio.vercel.app"; font: 8pt "Bricolage Grotesque", system-ui, sans-serif; color: #77786f; }
+    @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Bricolage Grotesque", system-ui, sans-serif; color: #77786f; }
+  }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  p { orphans: 3; widows: 3; }
+  h2, h3 { break-after: avoid; }
+  figure, img, video, li, tr, dl > div, .card, .more-item { break-inside: avoid; }
+
+  .bar { position: static; padding: 0 0 14pt; max-width: none; background: none; }
+  .bar-name { color: var(--muted); font-size: 9pt; font-weight: 500; }
+  .bar-links { display: none; }
+  /* The home page starts with my name in large type, so it needs no bar */
+  .bar:has(.bar-name[href="#top"]) { display: none; }
+  main { max-width: none; padding: 0; }
+
+  .intro { padding: 0 0 22pt; }
+  .intro h1 { font-size: 40pt; }
+  .intro p { max-width: 40ch; margin-top: 12pt; font-size: 15pt; }
+  .intro .intro-note { max-width: 62ch; margin-top: 8pt; font-size: 10.5pt; }
+
+  .work, .cad, .more { padding-bottom: 22pt; }
+  .cad, .more { break-inside: avoid; }
+  .work-title, .about h2 { margin-bottom: 10pt; font-size: 16pt; }
+
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt; }
+  .card { border: 1px solid var(--line); transition: none; }
+  .card:hover, .card:focus-visible { transform: none; box-shadow: none; background: none; }
+  .card-media { background: none; }
+  .card-body { gap: 4pt; padding: 9pt 10pt 10pt; }
+  .card-title { font-size: 12.5pt; }
+  .card-text { font-size: 9.5pt; }
+  .card-stack { font-size: 8.5pt; }
+  .earlier { margin-top: 12pt; }
+
+  .cad-intro { margin: -4pt 0 10pt; }
+  .cad-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 10pt; }
+  .cad-grid img { background: none; border: 1px solid var(--line); }
+  .cad-grid figcaption { margin-top: 5pt; font-size: 8.5pt; }
+
+  .more-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10pt; }
+  .more-item { gap: 8pt; padding: 7pt; border: 1px solid var(--line); }
+  .more-item:hover, .more-item:focus-visible { background: none; }
+  .more-item img { width: 56pt; background: none; }
+  .more-title { font-size: 10.5pt; }
+  .more-text { font-size: 8.5pt; }
+
+  .about { grid-template-columns: 1.5in minmax(0, 1fr); gap: 18pt; padding: 4pt 0 16pt; break-inside: avoid; }
+  .about img { width: 100%; }
+  .about p + p { margin-top: 7pt; }
+  .about .links { display: none; }
+
+  /* Written-out addresses, since a printed link can't be clicked */
+  .links a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .links a[href^="http"]::after {
+    content: " " attr(href);
+    display: inline-block;
+    margin-left: 4pt;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .footer { padding: 10pt 0 0; border-top: 1px solid var(--line); background: none; break-inside: avoid; }
+  .footer > * { max-width: none; }
+  .footer h2 { margin-bottom: 2pt; font-size: 11pt; }
+  .footer-email { font-size: 15pt; }
+  .footer .links { margin-top: 4pt; }
+  .footer-small { margin-top: 6pt; font-size: 8.5pt; }
+}

@@ -66,3 +66,11 @@
   .lo-flow { grid-template-columns: 1fr; }
   .lo-arrow { transform: rotate(90deg); padding: 2px 0; }
 }
+
+@media print {
+  .lo-play { display: none; }
+  .lo-brief, .lo-node { border: 1px solid var(--line); }
+  .lo-brief, .lo-problems > * { break-inside: avoid; }
+  .lo-facts div { border-top-color: var(--line); }
+  .lo-node-quiet { border-color: var(--line); }
+}

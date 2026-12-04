@@ -81,3 +81,10 @@
 @media (max-width: 720px) {
   .bar-links a[href="#start"], .bar-links a[href="/#work"], .bar-links a[href="#pricing"] { display: none; }
 }
+
+@media print {
+  .wd-price, .wd-proof a { border: 1px solid var(--line); }
+  .wd-price { break-inside: avoid; }
+  .wd-price.is-featured { border-color: var(--accent); background: none; }
+  .wd-button { border: 1px solid var(--accent); background: none; color: var(--accent); }
+}
