@@ -37,13 +37,13 @@
 
       <div class="pj-pair">
         <figure class="pj-figure pj-tall"><img src="/assets/focusfinder-final.jpg" alt="The finished FocusFinder: a white 3D-printed box with the transparent screen in a black holder and a green light on the front" width="1200" height="1600" /><figcaption>The finished build. Green means focused.</figcaption></figure>
-        <figure class="pj-figure pj-tall"><video src="/assets/focusfinder.mp4" poster="/assets/focusfinder-video.jpg" muted loop playsinline controls preload="none" aria-label="Demo video of FocusFinder reacting when the user looks away"></video><figcaption>The demo: it turns red and buzzes when I look away.</figcaption></figure>
+        <figure class="pj-figure pj-tall"><video poster="/assets/focusfinder-video.jpg" muted loop playsinline controls preload="none" aria-label="Demo video of FocusFinder reacting when the user looks away"><source src="/assets/focusfinder-av1.mp4" type='video/mp4; codecs="av01.0.04M.08, mp4a.40.2"' /><source src="/assets/focusfinder.mp4" type="video/mp4" /></video><figcaption>The demo: it turns red and buzzes when I look away.</figcaption></figure>
       </div>
 
       <section class="pj-section">
         <h2>Why a desk robot</h2>
         <p class="pj-text">App blockers and Pomodoro timers only work if you remember to use them. We wanted something passive: a small object on the desk that notices on its own when your attention slips. We scored five concepts on cost, feasibility, effectiveness and how engaging they would be to use, and the desk robot came out on top.</p>
-        <figure class="pj-figure"><img src="/assets/focusfinder-matrix.jpg" alt="Selection matrix scoring five concepts from 1 to 5: phone lockbox 11, colour-changing desk lamp 13, wearable vibration reminder 15, software focus overlay 15, FocusFinder desk robot 17" width="1658" height="666" loading="lazy" /><figcaption>Our selection matrix. Higher scores are better.</figcaption></figure>
+        <figure class="pj-figure"><img src="/assets/focusfinder-matrix.jpg" alt="Selection matrix scoring five concepts from 1 to 5: phone lockbox 11, color-changing desk lamp 13, wearable vibration reminder 15, software focus overlay 15, FocusFinder desk robot 17" width="1658" height="666" loading="lazy" /><figcaption>Our selection matrix. Higher scores are better.</figcaption></figure>
       </section>
 
       <section class="pj-section">
@@ -111,7 +111,7 @@
 
       <section class="pj-section" id="enclosure">
         <h2>The enclosure</h2>
-        <p class="pj-text">The enclosure was modelled in SolidWorks and 3D printed. It took five iterations to fit the breadboard, both boards, the wiring, the LED and the USB port. The first versions were a long, shallow tray; the final one is a compact box with a sliding lid and a camera mount that rotates on a pin, so the camera angle can be adjusted to the person sitting at the desk.</p>
+        <p class="pj-text">The enclosure was modeled in SolidWorks and 3D printed. It took five iterations to fit the breadboard, both boards, the wiring, the LED and the USB port. The first versions were a long, shallow tray; the final one is a compact box with a sliding lid and a camera mount that rotates on a pin, so the camera angle can be adjusted to the person sitting at the desk.</p>
         <div class="pj-pair pj-cad">
           <figure class="pj-figure"><img src="/assets/cad-enclosure-v2.jpg" alt="SolidWorks model of an early enclosure base: a long shallow tray with cutouts for ports" width="1400" height="1020" loading="lazy" /><figcaption>An early base: a long tray with port cutouts.</figcaption></figure>
           <figure class="pj-figure"><img src="/assets/cad-enclosure-final.jpg" alt="SolidWorks model of the final enclosure base: a compact box with two hinge tabs for the camera mount and a slot for the USB port" width="1400" height="1020" loading="lazy" /><figcaption>The final base: compact, with tabs for the camera mount.</figcaption></figure>
@@ -124,7 +124,7 @@
         <h2>Problems we solved</h2>
         <div class="pj-problems">
           <article><h3>The camera wasn&rsquo;t detected</h3><p>The Pi didn&rsquo;t see the camera at all. Changing the configuration revealed an <code>EREMOTEIO</code> error, which pointed at the connection, and reseating the ribbon cable the right way round fixed it.</p></article>
-          <article><h3>Not enough memory</h3><p>The Pi Zero 2W has very little memory, so we kept the script lightweight. We started with Haar cascades because they are cheap, but after optimising, MediaPipe ran just as fast and was more accurate, so we switched.</p></article>
+          <article><h3>Not enough memory</h3><p>The Pi Zero 2W has very little memory, so we kept the script lightweight. We started with Haar cascades because they are cheap, but after optimizing, MediaPipe ran just as fast and was more accurate, so we switched.</p></article>
           <article><h3>Fitting everything in</h3><p>Five print iterations to fit the breadboard, both boards, the wiring, the LED and the USB port. The lesson: measure every part properly before the first print.</p></article>
           <article><h3>Faulty parts</h3><p>The LED and buzzer kept failing. We traced it to faulty components and rewired the feedback circuit four times before it was reliable.</p></article>
         </div>
